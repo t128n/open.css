@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="description" content="A long-form article built with open.css and no classes." />
+    <title>Article example | open.css</title>
+    <link rel="stylesheet" href="../open.css" />
+  </head>
+  <body>
+    <header>
+      <strong>notes</strong>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#top" aria-current="page">Latest</a></li>
+        </ul>
+      </nav>
+      <a href="../">open.css</a>
+    </header>
+    <main id="top">
+      <h1>Why terminals count in cells</h1>
+      <p>
+        <small><time datetime="2026-11-14">14 November 2026</time>, 2 minute read</small>
+      </p>
+      <p>
+        A terminal draws text on a grid. Each character takes one cell, and every cell has the same
+        size. A program positions text by row and column, so
+        <strong>alignment comes from counting</strong> and not from measuring.
+      </p>
+      <h2>Cells on the web</h2>
+      <p>
+        CSS has a unit for this. <code>1ch</code> is the width of the character <code>0</code>, and
+        in a monospace font every character has that width.<sup
+          ><a href="#note-1" id="ref-1" aria-label="Note 1">1</a></sup
+        >
+        A box that is <code>40ch</code> wide holds 40 characters.
+      </p>
+      <figure>
+        <pre tabindex="0"><code>pre {
+  width: 40ch;
+  line-height: 1.5rem;
+}</code></pre>
+        <figcaption>Forty columns, with lines 1.5rem apart.</figcaption>
+      </figure>
+      <blockquote>
+        <p>Keep one font size and one line height, and the rows line up by themselves.</p>
+      </blockquote>
+      <h2>What to avoid</h2>
+      <ol>
+        <li>A second font size, because its cells don't match.</li>
+        <li>Padding that is not a whole or half cell.</li>
+        <li>Borders that add to the height of a box.</li>
+      </ol>
+      <p>The fix for the last one is to take the border out of the padding:</p>
+      <pre tabindex="0"><code><del>padding: 0.75rem 2ch;</del>
+<ins>padding: calc(0.75rem - 1px) calc(2ch - 1px);</ins></code></pre>
+      <details>
+        <summary>Try it</summary>
+        <p>
+          Open the developer tools and measure any pane on the demo page. Its height is a multiple
+          of 24 pixels at the default text size.
+        </p>
+      </details>
+      <hr />
+      <p id="note-1">
+        <small>1. Wide characters such as CJK take two cells.</small>
+        <a href="#ref-1">Back to text</a>
+      </p>
+    </main>
+    <footer><span>notes</span><a href="#top">Top</a></footer>
+  </body>
+</html>

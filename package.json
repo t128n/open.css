@@ -1,0 +1,50 @@
+{
+  "name": "open.css",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Classless terminal UI stylesheet for semantic HTML.",
+  "keywords": [
+    "css",
+    "classless",
+    "terminal",
+    "tui",
+    "monospace",
+    "semantic-html"
+  ],
+  "homepage": "https://t128n.github.io/open.css/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/t128n/open.css.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "style": "open.css",
+  "exports": {
+    ".": "./open.css",
+    "./open.css": "./open.css"
+  },
+  "files": [
+    "open.css"
+  ],
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "html-validate": "11.30.0",
+    "prettier": "3.10.3",
+    "sirv-cli": "3.0.1",
+    "stylelint": "18.3.0",
+    "stylelint-config-standard": "41.1.0"
+  },
+  "scripts": {
+    "start": "sirv . --dev --port 4173",
+    "lint": "prettier --check . && stylelint open.css && html-validate index.html docs demo examples",
+    "format": "prettier --write .",
+    "test": "playwright test",
+    "check": "npm run lint && npm test",
+    "screenshots": "node scripts/screenshots.mjs",
+    "version": "node scripts/sync-version.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

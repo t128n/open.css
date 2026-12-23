@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="description" content="A server dashboard built with open.css and no classes." />
+    <title>Dashboard example | open.css</title>
+    <link rel="stylesheet" href="../open.css" />
+    <style>
+      :root {
+        --open-screen-width: 112ch;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>ops</strong>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#services" aria-current="page">Services</a></li>
+          <li><a href="#log">Log</a></li>
+        </ul>
+      </nav>
+      <a href="../">open.css</a>
+    </header>
+    <main>
+      <h1>eu-west-1</h1>
+      <div data-grid="sidebar">
+        <aside>
+          <h2>Hosts</h2>
+          <nav aria-label="Hosts">
+            <ol>
+              <li><a href="#services" aria-current="true">node-01</a></li>
+              <li><a href="#services">node-02</a></li>
+              <li><a href="#services">node-03</a></li>
+              <li><a href="#services">node-04</a></li>
+            </ol>
+          </nav>
+        </aside>
+        <div>
+          <div data-grid="2" data-align="stretch">
+            <section>
+              <h2>Load</h2>
+              <dl>
+                <dt>CPU</dt>
+                <dd>
+                  <meter
+                    min="0"
+                    max="100"
+                    low="60"
+                    high="85"
+                    optimum="20"
+                    value="38"
+                    aria-label="CPU"
+                  ></meter>
+                  38%
+                </dd>
+                <dt>Memory</dt>
+                <dd>
+                  <meter
+                    min="0"
+                    max="100"
+                    low="60"
+                    high="85"
+                    optimum="20"
+                    value="74"
+                    aria-label="Memory"
+                  ></meter>
+                  74%
+                </dd>
+                <dt>Disk</dt>
+                <dd>
+                  <meter
+                    min="0"
+                    max="100"
+                    low="60"
+                    high="85"
+                    optimum="20"
+                    value="91"
+                    aria-label="Disk"
+                  ></meter>
+                  91%
+                </dd>
+              </dl>
+            </section>
+            <section>
+              <h2>Deploy</h2>
+              <p aria-busy="true">Rolling out build 4821</p>
+              <p><progress max="12" value="7" aria-label="Rollout"></progress> 7 of 12</p>
+              <menu>
+                <li><button type="button">Pause</button></li>
+                <li><button type="button" data-status="error">Roll back</button></li>
+              </menu>
+            </section>
+          </div>
+          <section id="services">
+            <h2>Services</h2>
+            <figure tabindex="0" role="region" aria-label="Services">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col" data-align="end">PID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">State</th>
+                    <th scope="col" data-align="end">CPU %</th>
+                    <th scope="col" data-align="end">Memory</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-align="end">4821</td>
+                    <td>api</td>
+                    <td data-status="ok">running</td>
+                    <td data-align="end">3.2</td>
+                    <td data-align="end">184M</td>
+                  </tr>
+                  <tr aria-selected="true">
+                    <td data-align="end">4902</td>
+                    <td>worker</td>
+                    <td data-status="ok">running</td>
+                    <td data-align="end">12.6</td>
+                    <td data-align="end">310M</td>
+                  </tr>
+                  <tr>
+                    <td data-align="end">5033</td>
+                    <td>scheduler</td>
+                    <td data-status="warn">restarting</td>
+                    <td data-align="end">0.4</td>
+                    <td data-align="end">96M</td>
+                  </tr>
+                  <tr>
+                    <td data-align="end">5117</td>
+                    <td>mailer</td>
+                    <td data-status="error">exited 1</td>
+                    <td data-align="end">0.0</td>
+                    <td data-align="end">0M</td>
+                  </tr>
+                  <tr>
+                    <td data-align="end">5120</td>
+                    <td>cache</td>
+                    <td data-status="ok">running</td>
+                    <td data-align="end">1.1</td>
+                    <td data-align="end">512M</td>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+          </section>
+          <section id="log">
+            <h2>Log</h2>
+            <pre tabindex="0"><code>12:04:11 api        GET /health 200 3ms
+12:04:12 worker     job 8841 done in 412ms
+<span data-status="warn">12:04:13 scheduler  missed tick, restarting</span>
+<span data-status="error">12:04:15 mailer     smtp: connection refused</span>
+12:04:16 api        POST /jobs 202 9ms</code></pre>
+            <p data-cursor>tail -f</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer><span data-status="ok">● connected</span><span>5 services</span></footer>
+  </body>
+</html>
