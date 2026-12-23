@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="description" content="A settings form built with open.css and no classes." />
+    <title>Settings example | open.css</title>
+    <link rel="stylesheet" href="../open.css" />
+  </head>
+  <body>
+    <header>
+      <strong>app</strong>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#profile" aria-current="page">Settings</a></li>
+        </ul>
+      </nav>
+      <a href="../">open.css</a>
+    </header>
+    <main>
+      <h1>Settings</h1>
+      <form action="#" method="get">
+        <fieldset id="profile">
+          <legend>Profile</legend>
+          <label for="name">Name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            value="Ada Lovelace"
+            required
+          />
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            value="ada@example"
+            aria-invalid="true"
+            aria-describedby="email-error"
+          />
+          <p id="email-error" data-status="error">Enter a full address, such as ada@example.com.</p>
+          <label for="bio">Bio</label>
+          <textarea id="bio" name="bio" rows="3" placeholder="Shown on your public page"></textarea>
+        </fieldset>
+        <div data-grid="2" data-align="stretch">
+          <fieldset>
+            <legend>Editor</legend>
+            <label for="keymap">Keymap</label>
+            <select id="keymap" name="keymap">
+              <option>Default</option>
+              <option>Vim</option>
+              <option>Emacs</option>
+            </select>
+            <label for="width">Line width</label>
+            <input id="width" name="width" type="number" min="40" max="240" value="80" />
+            <label><input type="checkbox" name="wrap" checked /> Wrap long lines</label>
+            <label><input type="checkbox" name="numbers" /> Line numbers</label>
+          </fieldset>
+          <fieldset>
+            <legend>Notifications</legend>
+            <label><input type="radio" name="notify" value="all" checked /> Everything</label>
+            <label><input type="radio" name="notify" value="mentions" /> Mentions</label>
+            <label><input type="radio" name="notify" value="none" /> Nothing</label>
+          </fieldset>
+        </div>
+        <menu>
+          <li><button type="submit">Save</button></li>
+          <li><button type="reset">Reset</button></li>
+          <li>
+            <button
+              type="button"
+              data-status="error"
+              onclick="document.getElementById('delete').showModal()"
+            >
+              Delete account
+            </button>
+          </li>
+        </menu>
+      </form>
+    </main>
+    <footer><span>1 field needs attention</span><span>ada</span></footer>
+    <dialog id="delete" aria-labelledby="delete-title">
+      <h2 id="delete-title">Delete account?</h2>
+      <p>This deletes your files and settings. You can't undo it.</p>
+      <form method="dialog">
+        <menu>
+          <li><button type="submit" value="cancel" autofocus>Keep account</button></li>
+          <li><button type="submit" value="delete" data-status="error">Delete account</button></li>
+        </menu>
+      </form>
+    </dialog>
+  </body>
+</html>

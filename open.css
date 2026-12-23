@@ -3,7 +3,7 @@
  *  Drop it in, write plain HTML, get a TUI. No classes, no build, no JS.
  *  Design language derived from OpenTUI (opentui.com) and OpenCode
  *  (opencode.ai): one monospace size, a 1ch x 1.5rem cell grid, 1px rules,
- *  an 11-step neutral ramp, a peach primary and a blue link/focus colour.
+ *  a neutral ramp and one blue for primary actions, links and focus.
  *
  *  CONTENTS
  *    1. Tokens            :root custom properties (--open-*)
@@ -71,10 +71,10 @@
     /* --- Signal --- */
     --open-primary: light-dark(#3b5cf6, #4f8bff);
     --open-accent: light-dark(#3b5cf6, #4f8bff);
-    --open-success: light-dark(#3d9a57, #7fd88f);
-    --open-warning: light-dark(#d68c27, #f5a742);
-    --open-error: light-dark(#d1383d, #e06c75);
-    --open-info: light-dark(#318795, #56b6c2);
+    --open-success: light-dark(#2a7a41, #7fd88f);
+    --open-warning: light-dark(#945a08, #f5a742);
+    --open-error: light-dark(#c42f35, #e06c75);
+    --open-info: light-dark(#23727f, #56b6c2);
 
     /* --- Roles built from the above --- */
     --open-focus: var(--open-accent);
@@ -101,6 +101,13 @@
 
   [data-theme="light"] {
     color-scheme: light;
+  }
+
+  /* Inherited colours arrive already resolved against the parent's scheme, so
+   * a themed subtree has to restate its own ink and paper. */
+  :where([data-theme]) {
+    background: var(--open-bg);
+    color: var(--open-text);
   }
 
   /* ====================================================================
@@ -162,9 +169,8 @@
     h6,
     textarea,
     select,
-    progress,
-    meter,
-    output
+    output,
+    [data-grid]
   ) {
     margin-block: 0 var(--open-cell-h);
     margin-inline: 0;
@@ -215,7 +221,7 @@
   }
 
   :where(h1, h2, h3, h4, h5, h6)::before {
-    content: "// ";
+    content: "// " / "";
     color: var(--open-text-faint);
   }
 
@@ -254,6 +260,11 @@
   }
 
   :where(a:hover) {
+    text-decoration: underline;
+  }
+
+  /* In running text colour alone is too weak a cue, so links are underlined. */
+  :where(p, dd, figcaption) > :where(a) {
     text-decoration: underline;
   }
 
@@ -330,7 +341,7 @@
   }
 
   :where(cite)::before {
-    content: "— ";
+    content: "— " / "";
   }
 
   /* A rule centred in its own line, pulled half a line into the gap above
@@ -399,7 +410,6 @@
    * ==================================================================== */
 
   body {
-    --_bw: var(--open-border-width);
     inline-size: min(100%, var(--open-screen-width));
     min-block-size: 100dvh;
     margin: 0 auto;
@@ -715,12 +725,12 @@
   }
 
   :where(button, a[role="button"])::before {
-    content: "[ ";
+    content: "[ " / "";
     color: var(--open-text-faint);
   }
 
   :where(button, a[role="button"])::after {
-    content: " ]";
+    content: " ]" / "";
     color: var(--open-text-faint);
   }
 
@@ -738,8 +748,8 @@
     color: var(--open-text-muted);
   }
 
-  :where(button, a[role="button"]):active,
-  :where(button)[aria-pressed="true"] {
+  :is(button, a[role="button"]):active,
+  button[aria-pressed="true"] {
     background: var(--open-primary);
     color: var(--open-bg);
   }
@@ -834,7 +844,7 @@
   }
 
   ::placeholder {
-    color: var(--open-text-faint);
+    color: var(--open-text-muted);
     opacity: 1;
   }
 
@@ -974,10 +984,9 @@
   /* --- Progress & meter: one filled cell per character column --- */
 
   :where(progress, meter) {
-    --_fill: var(--open-primary);
     --_cells: repeating-linear-gradient(
       to right,
-      var(--_fill) 0 calc(var(--open-cell-w) - 1px),
+      currentColor 0 calc(var(--open-cell-w) - 1px),
       transparent calc(var(--open-cell-w) - 1px) var(--open-cell-w)
     );
     appearance: none;
@@ -989,6 +998,7 @@
     border: 0;
     border-radius: 0;
     background: var(--open-bg-hover);
+    color: var(--open-primary);
     vertical-align: middle;
     overflow: hidden;
   }
@@ -1010,17 +1020,17 @@
   }
 
   ::-webkit-meter-optimum-value {
-    --_fill: var(--open-success);
+    color: var(--open-success);
     background: var(--_cells);
   }
 
   ::-webkit-meter-suboptimum-value {
-    --_fill: var(--open-warning);
+    color: var(--open-warning);
     background: var(--_cells);
   }
 
   ::-webkit-meter-even-less-good-value {
-    --_fill: var(--open-error);
+    color: var(--open-error);
     background: var(--_cells);
   }
 
@@ -1029,15 +1039,15 @@
   }
 
   :where(meter):-moz-meter-optimum {
-    --_fill: var(--open-success);
+    color: var(--open-success);
   }
 
   :where(meter):-moz-meter-sub-optimum {
-    --_fill: var(--open-warning);
+    color: var(--open-warning);
   }
 
   :where(meter):-moz-meter-sub-sub-optimum {
-    --_fill: var(--open-error);
+    color: var(--open-error);
   }
 
   :where(output) {
@@ -1136,7 +1146,7 @@
     color: var(--open-bg);
   }
 
-  tr[aria-selected="true"] :where(th, a) {
+  tr[aria-selected="true"] :where(th, a, small, ins, del, samp, var, [data-status]) {
     color: inherit;
   }
 
@@ -1155,12 +1165,12 @@
   }
 
   :where(summary)::before {
-    content: "▸ ";
+    content: "▸ " / "";
     color: var(--open-text-faint);
   }
 
   :where(details[open]) > :where(summary)::before {
-    content: "▾ ";
+    content: "▾ " / "";
   }
 
   :where(summary:hover) {
@@ -1223,7 +1233,8 @@
   }
 
   /* Keyboard focus is full inversion: the focused cell swaps ink and paper,
-   * like a terminal's selected item. Text fields are excluded above. */
+   * like a terminal's selected item. Text fields are excluded above, and scroll
+   * containers (figure, pre) keep the plain outline. */
   :focus-visible {
     outline: var(--open-border-width) solid var(--open-focus);
     outline-offset: 0;
@@ -1235,7 +1246,7 @@
     summary,
     [role="button"],
     input:is([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"]),
-    [tabindex]:not(dialog, [tabindex="-1"])
+    [tabindex]:not(dialog, figure, pre, [tabindex="-1"])
   ):focus-visible {
     outline: none;
     background: var(--open-text-strong);
@@ -1297,7 +1308,7 @@
 
   /* A braille spinner before anything marked busy. */
   [aria-busy="true"]::before {
-    content: "⠋ ";
+    content: "⠋ " / "";
     color: var(--open-primary);
     animation: open-spin 0.8s steps(1, end) infinite;
   }
@@ -1310,28 +1321,28 @@
 
   @keyframes open-spin {
     0% {
-      content: "⠋ ";
+      content: "⠋ " / "";
     }
     12.5% {
-      content: "⠙ ";
+      content: "⠙ " / "";
     }
     25% {
-      content: "⠹ ";
+      content: "⠹ " / "";
     }
     37.5% {
-      content: "⠸ ";
+      content: "⠸ " / "";
     }
     50% {
-      content: "⠼ ";
+      content: "⠼ " / "";
     }
     62.5% {
-      content: "⠴ ";
+      content: "⠴ " / "";
     }
     75% {
-      content: "⠦ ";
+      content: "⠦ " / "";
     }
     87.5% {
-      content: "⠧ ";
+      content: "⠧ " / "";
     }
   }
 
@@ -1342,10 +1353,6 @@
   @media (max-width: 48rem) {
     body {
       inline-size: 100%;
-      min-block-size: 100dvh;
-      margin: 0;
-      border-inline: 0;
-      border-block: 0;
     }
 
     [data-grid]:not([data-grid=""]) {
@@ -1374,7 +1381,9 @@
   }
 
   @media (forced-colors: active) {
-    :is(a, button, summary, [role="button"], input):focus-visible {
+    /* Forced colours erase the inversion, so every control gets an outline.
+     * :root lifts this above the `outline: none` rules in section 10. */
+    :root :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
       outline: 2px solid Highlight;
     }
 
@@ -1387,14 +1396,14 @@
   }
 
   @media print {
-    :root {
+    :root,
+    [data-theme] {
       color-scheme: light;
     }
 
     body {
       inline-size: auto;
       margin: 0;
-      border: 0;
     }
 
     dialog,

@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="Install open.css, structure a page, and look up every element, attribute and token."
+    />
+    <title>Docs | open.css</title>
+    <link rel="stylesheet" href="../open.css" />
+    <style>
+      :root {
+        --open-screen-width: 120ch;
+      }
+      @media (min-width: 48.01rem) {
+        aside {
+          position: sticky;
+          inset-block-start: 1.5rem;
+        }
+      }
+      h2 {
+        scroll-margin-block-start: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong><a href="../">open.css</a></strong>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="../docs/" aria-current="page">Docs</a></li>
+          <li><a href="../demo/">Demo</a></li>
+          <li><a href="https://github.com/t128n/open.css">GitHub</a></li>
+        </ul>
+      </nav>
+      <small>v0.1.0</small>
+    </header>
+    <main>
+      <h1>Documentation</h1>
+      <div data-grid="sidebar">
+        <aside>
+          <nav aria-label="On this page">
+            <ul>
+              <li><a href="#install">Install</a></li>
+              <li><a href="#page">Page structure</a></li>
+              <li><a href="#elements">Elements</a></li>
+              <li><a href="#attributes">Attributes</a></li>
+              <li><a href="#tokens">Tokens</a></li>
+              <li><a href="#customise">Customise</a></li>
+              <li><a href="#accessibility">Accessibility</a></li>
+              <li><a href="#browsers">Browser support</a></li>
+            </ul>
+          </nav>
+        </aside>
+        <div>
+          <h2 id="install">Install</h2>
+          <p>
+            Add the stylesheet to the <code>&lt;head&gt;</code>. The URL names an exact release, so
+            an update never changes your page.
+          </p>
+          <pre
+            tabindex="0"
+          ><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/t128n/open.css@0.1.0/open.css" /&gt;</code></pre>
+          <p>
+            jsDelivr also serves a minified copy at <code>open.min.css</code>. To host the file
+            yourself, download <a href="../open.css">open.css</a>. It has no dependencies.
+          </p>
+          <p>With a bundler, install the release from GitHub and import it:</p>
+          <pre tabindex="0"><code>npm install github:t128n/open.css#v0.1.0</code></pre>
+          <pre tabindex="0"><code>import "open.css";</code></pre>
+
+          <h2 id="page">Page structure</h2>
+          <p>
+            Put the bars and <code>&lt;main&gt;</code> directly inside <code>&lt;body&gt;</code>.
+            The footer then stays at the bottom of short pages.
+          </p>
+          <pre tabindex="0"><code>&lt;body&gt;
+  &lt;header&gt;
+    &lt;strong&gt;app&lt;/strong&gt;
+    &lt;nav aria-label="Main"&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="/" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/logs"&gt;Logs&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;small&gt;v1.2.0&lt;/small&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Home&lt;/h1&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Pane title&lt;/h2&gt;
+      &lt;p&gt;Pane content.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;ready&lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+
+          <h2 id="elements">Elements</h2>
+          <p>The <a href="../demo/">demo</a> shows all of these with their states.</p>
+          <figure tabindex="0" role="region" aria-label="Elements">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Element</th>
+                  <th scope="col">Rendering</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>&lt;body&gt;</code></td>
+                  <td>The screen: centred, one column, at least as tall as the window</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;header&gt;</code> <code>&lt;footer&gt;</code></td>
+                  <td>
+                    One-line bars. As children of <code>&lt;body&gt;</code>, their last item docks
+                    right
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>&lt;nav&gt;</code></td>
+                  <td>
+                    A row of cells. In an <code>&lt;aside&gt;</code> it stacks. With
+                    <code>&lt;ol&gt;</code> it shows item numbers
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>&lt;section&gt;</code> <code>&lt;article&gt;</code>
+                    <code>&lt;aside&gt;</code>
+                  </td>
+                  <td>Bordered panes. A heading as first child becomes the title on the border</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;fieldset&gt;</code> <code>&lt;legend&gt;</code></td>
+                  <td>A titled pane for form controls</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code></td>
+                  <td>One size. Weight, case and colour show the level</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;ins&gt;</code> <code>&lt;del&gt;</code></td>
+                  <td>Diff text, prefixed with + and -</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>&lt;kbd&gt;</code> <code>&lt;samp&gt;</code> <code>&lt;var&gt;</code>
+                  </td>
+                  <td>Keys, program output and variables</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;figure&gt;</code></td>
+                  <td>Scrolls sideways when its content is too wide</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;button&gt;</code> <code>&lt;a role="button"&gt;</code></td>
+                  <td>Text in brackets. Submit buttons use the primary colour</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;menu&gt;</code></td>
+                  <td>A row of buttons</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>&lt;input&gt;</code> <code>&lt;select&gt;</code>
+                    <code>&lt;textarea&gt;</code>
+                  </td>
+                  <td>Fields one line tall. Checkboxes and radios are drawn as [x] and (•)</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;progress&gt;</code> <code>&lt;meter&gt;</code></td>
+                  <td>
+                    Bars of one block per character. Wrap a bar in <code>&lt;p&gt;</code> to give it
+                    its own line. A meter turns green, amber or red by its range
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>&lt;table&gt;</code></td>
+                  <td>A ruled matrix with one line per row</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;details&gt;</code></td>
+                  <td>A tree when nested</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;dialog&gt;</code></td>
+                  <td>A floating window. A heading as first child becomes its title bar</td>
+                </tr>
+              </tbody>
+            </table>
+          </figure>
+
+          <p>
+            Wide tables and code need a scroll container on small screens. Wrap a table in a figure
+            and make it focusable so that keyboard users can scroll it:
+          </p>
+          <pre tabindex="0"><code>&lt;figure tabindex="0" role="region" aria-label="Processes"&gt;
+  &lt;table&gt;...&lt;/table&gt;
+&lt;/figure&gt;</code></pre>
+
+          <h2 id="attributes">Attributes</h2>
+          <p>
+            These attributes cover what HTML has no element for. On screens up to
+            <code>48rem</code> wide, every grid has one column.
+          </p>
+          <figure tabindex="0" role="region" aria-label="Data attributes">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Attribute</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>data-grid</code></td>
+                  <td>empty</td>
+                  <td>Columns of at least 32ch, as many as fit</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td><code>2</code> <code>3</code> <code>4</code></td>
+                  <td>Equal columns</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td><code>sidebar</code></td>
+                  <td>A fixed first column and a fluid second one</td>
+                </tr>
+                <tr>
+                  <td><code>data-span</code></td>
+                  <td><code>2</code> <code>3</code> <code>4</code> <code>full</code></td>
+                  <td>Columns a grid child covers</td>
+                </tr>
+                <tr>
+                  <td><code>data-rows</code></td>
+                  <td><code>2</code> <code>3</code></td>
+                  <td>Rows a grid child covers</td>
+                </tr>
+                <tr>
+                  <td><code>data-align</code></td>
+                  <td><code>stretch</code></td>
+                  <td>On a grid: makes children equally tall</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td><code>end</code></td>
+                  <td>On a table cell: aligns to the right, for numbers</td>
+                </tr>
+                <tr>
+                  <td><code>data-border</code></td>
+                  <td>
+                    <code>double</code> <code>heavy</code> <code>rounded</code> <code>dashed</code>
+                    <code>none</code>
+                  </td>
+                  <td>Border style of a pane</td>
+                </tr>
+                <tr>
+                  <td><code>data-status</code></td>
+                  <td><code>ok</code> <code>warn</code> <code>error</code> <code>info</code></td>
+                  <td>Status colour for any element</td>
+                </tr>
+                <tr>
+                  <td><code>data-theme</code></td>
+                  <td><code>dark</code> <code>light</code></td>
+                  <td>Forces a colour scheme on an element and its content</td>
+                </tr>
+                <tr>
+                  <td><code>data-cursor</code></td>
+                  <td>empty</td>
+                  <td>A blinking block cursor after the element</td>
+                </tr>
+              </tbody>
+            </table>
+          </figure>
+
+          <p>
+            ARIA attributes describe state to assistive technology, and open.css styles that state:
+          </p>
+          <figure tabindex="0" role="region" aria-label="ARIA attributes">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Attribute</th>
+                  <th scope="col">Effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>aria-current</code></td>
+                  <td>Highlights the link of the current page in a <code>&lt;nav&gt;</code></td>
+                </tr>
+                <tr>
+                  <td><code>aria-selected="true"</code></td>
+                  <td>Highlights a table row</td>
+                </tr>
+                <tr>
+                  <td><code>aria-pressed="true"</code></td>
+                  <td>Fills a toggle button</td>
+                </tr>
+                <tr>
+                  <td><code>aria-busy="true"</code></td>
+                  <td>Adds a spinner before the content</td>
+                </tr>
+                <tr>
+                  <td><code>aria-invalid="true"</code></td>
+                  <td>Gives a field an error border. <code>:user-invalid</code> does the same</td>
+                </tr>
+                <tr>
+                  <td><code>aria-disabled="true"</code></td>
+                  <td>Dims an <code>&lt;a role="button"&gt;</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </figure>
+
+          <h2 id="tokens">Tokens</h2>
+          <p>
+            Tokens are custom properties on <code>:root</code>. Names without the
+            <code>--open-</code> prefix are private and can change in any release.
+          </p>
+          <h3>Size and type</h3>
+          <figure tabindex="0" role="region" aria-label="Size and type tokens">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Token</th>
+                  <th scope="col">Default</th>
+                  <th scope="col">Used for</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>--open-cell-w</code></td>
+                  <td>1ch</td>
+                  <td>Width of one cell</td>
+                </tr>
+                <tr>
+                  <td><code>--open-cell-h</code></td>
+                  <td>1.5rem</td>
+                  <td>Height of one line</td>
+                </tr>
+                <tr>
+                  <td><code>--open-font-size</code></td>
+                  <td>0.9375rem</td>
+                  <td>The only text size</td>
+                </tr>
+                <tr>
+                  <td><code>--open-screen-width</code></td>
+                  <td>72ch</td>
+                  <td>Maximum width of &lt;body&gt;</td>
+                </tr>
+                <tr>
+                  <td><code>--open-measure</code></td>
+                  <td>72ch</td>
+                  <td>Maximum width of running text</td>
+                </tr>
+                <tr>
+                  <td><code>--open-sidebar-width</code></td>
+                  <td>28ch</td>
+                  <td>First column of data-grid="sidebar"</td>
+                </tr>
+                <tr>
+                  <td><code>--open-field-width</code></td>
+                  <td>48ch</td>
+                  <td>Maximum width of form fields</td>
+                </tr>
+                <tr>
+                  <td><code>--open-font</code></td>
+                  <td>Iosevka, IBM Plex Mono, JetBrains Mono, then system monospace</td>
+                  <td>Font stack. Use a monospace face</td>
+                </tr>
+                <tr>
+                  <td><code>--open-weight</code></td>
+                  <td>400</td>
+                  <td>Normal text weight</td>
+                </tr>
+                <tr>
+                  <td><code>--open-weight-bold</code></td>
+                  <td>700</td>
+                  <td>Weight of headings and strong text</td>
+                </tr>
+                <tr>
+                  <td><code>--open-border-width</code></td>
+                  <td>1px</td>
+                  <td>Width of every rule</td>
+                </tr>
+                <tr>
+                  <td><code>--open-border-style</code></td>
+                  <td>solid</td>
+                  <td>Style of every rule</td>
+                </tr>
+                <tr>
+                  <td><code>--open-radius</code></td>
+                  <td>0</td>
+                  <td>Corner radius of panes and fields</td>
+                </tr>
+              </tbody>
+            </table>
+          </figure>
+
+          <h3>Colour</h3>
+          <p>
+            The first value in <code>light-dark()</code> is for the light scheme and the second is
+            for the dark scheme.
+          </p>
+          <figure tabindex="0" role="region" aria-label="Colour tokens">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Token</th>
+                  <th scope="col">Default</th>
+                  <th scope="col">Used for</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>--open-bg</code></td>
+                  <td>light-dark(#fbfbfb, #0c0c0c)</td>
+                  <td>Page</td>
+                </tr>
+                <tr>
+                  <td><code>--open-bg-panel</code></td>
+                  <td>light-dark(#ffffff, #161616)</td>
+                  <td>Asides, code blocks, dialogs, table heads</td>
+                </tr>
+                <tr>
+                  <td><code>--open-bg-element</code></td>
+                  <td>light-dark(#f5f5f5, #1a1a1a)</td>
+                  <td>Form fields</td>
+                </tr>
+                <tr>
+                  <td><code>--open-bg-hover</code></td>
+                  <td>light-dark(#eeeeee, #242424)</td>
+                  <td>Hovered items, keys, input buttons</td>
+                </tr>
+                <tr>
+                  <td><code>--open-border-color</code></td>
+                  <td>light-dark(#d2d2d2, #2e2e2e)</td>
+                  <td>Default rules</td>
+                </tr>
+                <tr>
+                  <td><code>--open-border-strong</code></td>
+                  <td>light-dark(#888888, #4b4b4b)</td>
+                  <td>Dialogs, heavy panes, hovered fields</td>
+                </tr>
+                <tr>
+                  <td><code>--open-text-faint</code></td>
+                  <td>light-dark(#888888, #6a6a6a)</td>
+                  <td>Decoration and disabled text</td>
+                </tr>
+                <tr>
+                  <td><code>--open-text-muted</code></td>
+                  <td>light-dark(#6b6b6b, #8f8f8f)</td>
+                  <td>Secondary text, labels, placeholders</td>
+                </tr>
+                <tr>
+                  <td><code>--open-text</code></td>
+                  <td>light-dark(#1a1a1a, #eeeeee)</td>
+                  <td>Body text</td>
+                </tr>
+                <tr>
+                  <td><code>--open-text-strong</code></td>
+                  <td>light-dark(#161616, #fafafa)</td>
+                  <td>Headings and strong text</td>
+                </tr>
+                <tr>
+                  <td><code>--open-primary</code></td>
+                  <td>light-dark(#3b5cf6, #4f8bff)</td>
+                  <td>Default action, current item, selected row</td>
+                </tr>
+                <tr>
+                  <td><code>--open-accent</code></td>
+                  <td>light-dark(#3b5cf6, #4f8bff)</td>
+                  <td>Links</td>
+                </tr>
+                <tr>
+                  <td><code>--open-success</code></td>
+                  <td>light-dark(#2a7a41, #7fd88f)</td>
+                  <td>Added text, status "ok"</td>
+                </tr>
+                <tr>
+                  <td><code>--open-warning</code></td>
+                  <td>light-dark(#945a08, #f5a742)</td>
+                  <td>Marked text, status "warn"</td>
+                </tr>
+                <tr>
+                  <td><code>--open-error</code></td>
+                  <td>light-dark(#c42f35, #e06c75)</td>
+                  <td>Deleted text, invalid fields, status "error"</td>
+                </tr>
+                <tr>
+                  <td><code>--open-info</code></td>
+                  <td>light-dark(#23727f, #56b6c2)</td>
+                  <td>Variables, status "info"</td>
+                </tr>
+                <tr>
+                  <td><code>--open-focus</code></td>
+                  <td>var(--open-accent)</td>
+                  <td>Focused field and pane borders</td>
+                </tr>
+                <tr>
+                  <td><code>--open-cursor</code></td>
+                  <td>var(--open-primary)</td>
+                  <td>Text caret and data-cursor</td>
+                </tr>
+                <tr>
+                  <td><code>--open-selection-bg</code></td>
+                  <td>var(--open-primary)</td>
+                  <td>Selected text background</td>
+                </tr>
+                <tr>
+                  <td><code>--open-selection-text</code></td>
+                  <td>var(--open-bg)</td>
+                  <td>Selected text</td>
+                </tr>
+                <tr>
+                  <td><code>--open-veil</code></td>
+                  <td>color-mix(in srgb, var(--open-bg) 72%, transparent)</td>
+                  <td>Dialog backdrop</td>
+                </tr>
+                <tr>
+                  <td><code>--open-shadow</code></td>
+                  <td>light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.6))</td>
+                  <td>Dialog shadow</td>
+                </tr>
+              </tbody>
+            </table>
+          </figure>
+
+          <h2 id="customise">Customise</h2>
+          <p>
+            Set a token in your own stylesheet. Load order does not matter, because rules outside a
+            layer override rules inside one.
+          </p>
+          <pre tabindex="0"><code>:root {
+  --open-screen-width: 100ch;
+  --open-primary: light-dark(#7a3e9d, #c792ea);
+}</code></pre>
+          <p>To change a component, select the element. You don't need <code>!important</code>.</p>
+          <pre tabindex="0"><code>button {
+  text-transform: uppercase;
+}</code></pre>
+          <p>If your own CSS uses layers, declare the order first:</p>
+          <pre tabindex="0"><code>@layer open, app;</code></pre>
+
+          <h2 id="accessibility">Accessibility</h2>
+          <ul>
+            <li>
+              Text colours have a contrast of at least 4.5:1 on the page, panel and field
+              backgrounds in both schemes. Disabled text and decoration are exempt.
+            </li>
+            <li>
+              Focus inverts buttons, links and toggles. Text fields and their pane change border
+              colour. In forced-colours mode, focus is an outline.
+            </li>
+            <li>
+              Brackets, heading slashes and spinner frames have empty alternative text, so screen
+              readers skip them.
+            </li>
+            <li>The cursor and spinner stop when the user prefers reduced motion.</li>
+          </ul>
+          <p>
+            open.css cannot fix markup. Label your fields, keep heading levels in order, and don't
+            use <code>data-status</code> colour as the only sign of a state.
+          </p>
+          <h2 id="browsers">Browser support</h2>
+          <p>
+            open.css needs Chrome or Edge 123, Firefox 128, or Safari 17.5. The limits are
+            <code>light-dark()</code> and alternative text in <code>content</code>. The block caret
+            shows only where the browser supports <code>caret-shape</code>.
+          </p>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <span>MIT License</span
+      ><a href="https://github.com/t128n/open.css/blob/main/docs/index.html">Edit this page</a>
+    </footer>
+  </body>
+</html>
